@@ -1,0 +1,17 @@
+
+# Environment variables and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Supabase secret files
+**/*service_role*
+**/*secret*
+
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
