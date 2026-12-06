@@ -46,4 +46,4 @@ ootd-english/
 ## Project Purpose
 
 This project explores a way to connect outfit inspiration with practical English learning through a simple web application.
-Deployment test
+
