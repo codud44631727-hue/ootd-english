@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ootd talk</title>
+  <meta name="description" content="오늘의 코디 사진을 올리면 AI가 패션 키워드로 영어 회화와 단어 학습을 시작해요.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="desktop-stage">
+    <div class="app-shell" id="app">
+      <div class="app-depth" aria-hidden="true"></div>
+
+      <header class="app-header glass-card">
+        <div class="header-text">
+          <h1 class="header-title">ootd talk</h1>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn glass-card" id="btn-notify" aria-label="알림">
+            <span class="accent-dot accent-dot--pink" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 9a6 6 0 1 1 12 0c0 3.5 1.5 5 2 6H4c.5-1 2-2.5 2-6Z"/>
+              <path d="M10 18a2 2 0 0 0 4 0"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn icon-btn--profile glass-card" id="btn-profile" aria-label="프로필">
+            <span class="profile-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- HOME -->
+        <section class="page is-active" id="page-home" data-page="home" aria-label="홈">
+          <!-- 1) 학습 진행 상태 -->
+          <div class="section section--tight">
+            <div class="glass-card dash-card" id="learn-dashboard">
+              <div class="dash-top">
+                <div>
+                  <p class="dash-label">오늘의 학습</p>
+                  <p class="dash-greeting">Keep glowing ✨</p>
+                </div>
+                <div class="dash-streak" title="연속 학습">
+                  <span class="dash-streak-num" id="stat-streak">7</span>
+                  <span class="dash-streak-unit">day streak</span>
+                </div>
+              </div>
+              <div class="dash-stats">
+                <div class="dash-stat">
+                  <strong id="stat-chats">3</strong>
+                  <span>오늘 대화</span>
+                </div>
+                <div class="dash-stat">
+                  <strong id="stat-words">34</strong>
+                  <span>누적 단어</span>
+                </div>
+                <div class="dash-stat">
+                  <strong id="stat-goal">60%</strong>
+                  <span>일일 목표</span>
+                </div>
+              </div>
+              <div class="progress-bar dash-progress" aria-label="일일 학습 진행률">
+                <span class="progress-fill" id="stat-progress-fill" style="width: 60%"></span>
+              </div>
+              <p class="dash-hint">목표까지 대화 <strong id="stat-remain">2</strong>회 남았어요</p>
+
+              <!-- 2) 복습 퀴즈 바로가기 -->
+              <button type="button" class="quiz-shortcut glass-card" id="btn-quiz-home" data-open-quiz>
+                <div class="quiz-shortcut-text">
+                  <span class="mini-badge mini-badge--pink">Today</span>
+                  <strong>오늘의 복습 퀴즈</strong>
+                  <span>학습한 단어를 바로 점검해요</span>
+                </div>
+                <span class="quiz-shortcut-cta">시작 →</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3) 핵심: OOTD 업로드 (최우선 강조) -->
+          <div class="section" id="upload">
+            <div class="glass-card glass-hover upload-card upload-card--hero">
+              <p class="eyebrow-pill upload-pill">
+                <span class="pill-accent pill-accent--nude" aria-hidden="true"></span>
+                Start with your OOTD
+              </p>
+              <h2 class="hero-title upload-hero-title">오늘의 코디로<br>영어 회화를 시작하세요</h2>
+              <p class="hero-desc upload-hero-desc">
+                사진을 올리면 AI가 스타일 키워드를 읽고 대화를 열어 드려요.
+              </p>
+              <div class="upload-zone upload-zone--hero" id="upload-zone" role="button" tabindex="0" aria-label="코디 사진 촬영 또는 업로드">
+                <span class="camera-ring" aria-hidden="true">
+                  <span class="camera-icon"></span>
+                </span>
+                <p class="upload-title">사진 촬영 · 업로드</p>
+                <p class="upload-hint">카메라 또는 갤러리 · JPG, PNG</p>
+                <input type="file" id="ootd-input" accept="image/jpeg,image/png" capture="environment" hidden>
+              </div>
+              <ul class="keyword-chips" id="keyword-chips" aria-live="polite"></ul>
+              <button type="button" class="btn btn-primary btn-block" id="btn-start-chat">
+                AI 대화 시작하기
+              </button>
+            </div>
+          </div>
+
+          <!-- AI 회화 -->
+          <div class="section" id="chat">
+            <header class="section-head">
+              <h2>AI 회화</h2>
+              <p>문법·표현 피드백과 함께 대화해요.</p>
+            </header>
+            <div class="glass-card glass-hover chat-card">
+              <div class="chat-messages" id="chat-messages">
+                <div class="chat-bubble chat-bubble--ai">
+                  <p>Love your look today! Want to talk about your outfit in English?</p>
+                </div>
+                <div class="chat-bubble chat-bubble--user">
+                  <p>Sure! I wore a beige knit and wide jeans.</p>
+                </div>
+              </div>
+              <form class="chat-form" id="chat-form">
+                <label class="sr-only" for="chat-input">영어 메시지 입력</label>
+                <input type="text" id="chat-input" class="chat-input" placeholder="영어로 답장해 보세요..." autocomplete="off">
+                <button type="submit" class="btn btn-primary btn-send">보내기</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPLORE -->
+        <section class="page" id="page-explore" data-page="explore" aria-label="탐색">
+          <header class="section-head">
+            <h2>Moodboard</h2>
+            <p>패션·웰니스 아이템으로 회화 소재를 골라보세요.</p>
+          </header>
+
+          <div class="search-bar glass-card">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="6.5"/>
+                <path d="M16 16l4 4"/>
+              </svg>
+            </span>
+            <label class="sr-only" for="search-input">룩북 검색</label>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Sweatsets, coffee, glow..."
+              autocomplete="off"
+              enterkeyhint="search"
+            >
+            <button type="button" class="search-clear" id="search-clear" hidden aria-label="검색어 지우기">✕</button>
+          </div>
+
+          <div class="category-bar" id="category-bar" role="tablist" aria-label="카테고리 필터">
+            <button type="button" class="category-chip is-active" data-filter="all">All</button>
+            <button type="button" class="category-chip" data-filter="outfit">Outfit</button>
+            <button type="button" class="category-chip" data-filter="wellness">Wellness</button>
+            <button type="button" class="category-chip" data-filter="basics">Basics</button>
+          </div>
+
+          <div class="moodboard-grid" id="moodboard-grid">
+            <article
+              class="glass-card glass-hover mood-card mood-card--tall"
+              data-category="outfit"
+              data-id="sweatsets"
+              data-title="Sweatsets"
+              data-desc="부드러운 매칭 세트로 편안하면서도 정돈된 룩을 완성해요. AI와 함께 cozy / matching set 표현을 연습해 보세요."
+              data-tags="cozy,matching set,casual"
+            >
+              <div class="mood-visual mood-swatch mood-swatch--sweatsets" role="img" aria-label="Sweatsets"></div>
+              <button type="button" class="heart-btn" aria-label="찜하기" data-heart>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>
+                </svg>
+              </button>
+              <div class="mood-overlay glass-card" data-open-modal>
+                <span class="mini-badge mini-badge--nude">Outfit</span>
+                <h3>Sweatsets</h3>
+                <p>cozy matching sets</p>
+              </div>
+            </article>
+
+            <article
+              class="glass-card glass-hover mood-card"
+              data-category="basics"
+              data-id="headband"
+              data-title="Headband"
+              data-desc="Clean Girl 스타일의 시그니처 아이템. slick / polished 같은 영어 표현과 잘 어울려요."
+              data-tags="clean girl,hair,basics"
+            >
+              <div class="mood-visual mood-swatch mood-swatch--headband" role="img" aria-label="Headband"></div>
+              <button type="button" class="heart-btn" aria-label="찜하기" data-heart>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>
+                </svg>
+              </button>
+              <div class="mood-overlay glass-card" data-open-modal>
+                <span class="mini-badge mini-badge--pink">Basics</span>
+                <h3>Headband</h3>
+                <p>clean girl staple</p>
+              </div>
+            </article>
+
+            <article
+              class="glass-card glass-hover mood-card"
+              data-category="basics"
+              data-id="ugg"
+              data-title="UGG Slippers"
+              data-desc="아침 루틴을 완성하는 포근한 슬리퍼. soft / fluffy / morning ritual 표현을 배워보세요."
+              data-tags="slippers,soft,home"
+            >
+              <div class="mood-visual mood-swatch mood-swatch--ugg" role="img" aria-label="UGG Slippers"></div>
+              <button type="button" class="heart-btn" aria-label="찜하기" data-heart>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>
+                </svg>
+              </button>
+              <div class="mood-overlay glass-card" data-open-modal>
+                <h3>UGG Slippers</h3>
+                <p>soft morning ritual</p>
+              </div>
+            </article>
+
+            <article
+              class="glass-card glass-hover mood-card mood-card--wide"
+              data-category="wellness"
+              data-id="coffee"
+              data-title="Coffee"
+              data-desc="라떼와 함께하는 슬로우 모닝. latte / slow start 같은 라이프스타일 영어를 대화에 녹여보세요."
+              data-tags="latte,morning,wellness"
+            >
+              <div class="mood-visual mood-swatch mood-swatch--coffee" role="img" aria-label="Coffee"></div>
+              <button type="button" class="heart-btn" aria-label="찜하기" data-heart>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>
+                </svg>
+              </button>
+              <div class="mood-overlay glass-card" data-open-modal>
+                <span class="mini-badge mini-badge--silver">Wellness</span>
+                <h3>Coffee</h3>
+                <p>latte &amp; slow start</p>
+              </div>
+            </article>
+
+            <article
+              class="glass-card glass-hover mood-card"
+              data-category="wellness"
+              data-id="headphones"
+              data-title="Headphones"
+              data-desc="팟캐스트로 영어 감각을 키워요. listen / immerse / podcast vibes 표현을 연습할 수 있어요."
+              data-tags="podcast,listen,focus"
+            >
+              <div class="mood-visual mood-swatch mood-swatch--headphones" role="img" aria-label="Headphones"></div>
+              <button type="button" class="heart-btn" aria-label="찜하기" data-heart>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>
+                </svg>
+              </button>
+              <div class="mood-overlay glass-card" data-open-modal>
+                <h3>Headphones</h3>
+                <p>podcast English</p>
+              </div>
+            </article>
+
+            <article
+              class="glass-card glass-hover mood-card"
+              data-category="wellness"
+              data-id="glow"
+              data-title="Glow Skin"
+              data-desc="촉촉한 글로우 스킨 루틴. dewy / glowing / skincare 단어를 회화에 연결해 보세요."
+              data-tags="skincare,dewy,glow"
+            >
+              <div class="mood-visual mood-swatch mood-swatch--glow" role="img" aria-label="Glow Skin"></div>
+              <button type="button" class="heart-btn" aria-label="찜하기" data-heart>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>
+                </svg>
+              </button>
+              <div class="mood-overlay glass-card" data-open-modal>
+                <h3>Glow Skin</h3>
+                <p>dewy wellness</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Unsplash fashion search (UI only) -->
+          <div class="section section--tight" id="unsplash-search-section">
+            <header class="section-head">
+              <h2>Find Fashion Inspiration</h2>
+              <p>Unsplash에서 패션 이미지를 찾아 회화 소재로 활용해 보세요.</p>
+            </header>
+            <div class="search-bar glass-card">
+              <label class="sr-only" for="unsplash-search-input">Unsplash 패션 검색</label>
+              <input
+                type="search"
+                id="unsplash-search-input"
+                class="search-input"
+                placeholder="Search fashion items..."
+                autocomplete="off"
+                enterkeyhint="search"
+              >
+              <button type="button" class="btn btn-primary" id="unsplash-search-btn">Search</button>
+            </div>
+            <p class="dash-hint" id="unsplash-status" aria-live="polite"></p>
+            <div id="unsplash-results" class="unsplash-results" aria-live="polite"></div>
+          </div>
+
+          <div class="empty-state glass-card" id="empty-filter" hidden>
+            <p class="empty-illus" aria-hidden="true">◌˖⋆</p>
+            <p class="empty-title">검색 결과가 없어요</p>
+            <p class="empty-desc">다른 키워드나 카테고리로 다시 찾아볼까요?</p>
+            <button type="button" class="btn btn-ghost" id="btn-reset-search">필터 초기화</button>
+          </div>
+        </section>
+
+        <!-- SAVED (찜) -->
+        <section class="page" id="page-saved" data-page="saved" aria-label="찜">
+          <header class="section-head">
+            <h2>찜한 아이템</h2>
+            <p>하트로 저장한 룩을 모아보고 영어 회화에 활용해요.</p>
+          </header>
+          <div class="saved-list" id="saved-list"></div>
+          <div class="empty-state glass-card" id="saved-empty">
+            <p class="empty-illus" aria-hidden="true">♡₊˚</p>
+            <p class="empty-title">아직 찜한 항목이 없어요</p>
+            <p class="empty-desc">탐색 탭에서 마음에 드는 룩에 ♥ 를 눌러 저장해 보세요.</p>
+            <button type="button" class="btn btn-primary" data-goto="explore">탐색하러 가기</button>
+          </div>
+        </section>
+
+        <!-- MY -->
+        <section class="page" id="page-my" data-page="my" aria-label="마이페이지">
+          <header class="section-head">
+            <h2>마이페이지</h2>
+            <p>학습 현황 · 복습 퀴즈 · 단어장을 확인해요.</p>
+          </header>
+
+          <div class="section section--tight">
+            <div class="glass-card glass-hover progress-card">
+              <div class="progress-row">
+                <span>이번 주 회화</span>
+                <strong id="my-chats">12 sessions</strong>
+              </div>
+              <div class="progress-bar" aria-hidden="true">
+                <span class="progress-fill" id="my-progress-fill" style="width: 68%"></span>
+              </div>
+              <div class="progress-row">
+                <span>저장한 단어</span>
+                <strong id="my-words">34 words</strong>
+              </div>
+              <div class="progress-row">
+                <span>찜한 룩</span>
+                <strong id="saved-count">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 복습 퀴즈 메뉴 -->
+          <div class="section" id="review-quiz">
+            <header class="section-head">
+              <h2>복습 퀴즈</h2>
+              <p>오답을 점검하고 실력을 다져요.</p>
+            </header>
+
+            <button type="button" class="glass-card glass-hover quiz-menu-card" id="btn-quiz-my" data-open-quiz>
+              <div>
+                <span class="mini-badge mini-badge--nude">Review</span>
+                <h3>학습 내용 복습하기</h3>
+                <p>beige knit · wide-leg jeans · effortless chic</p>
+              </div>
+              <span class="quiz-menu-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <!-- 퀴즈 풀이 화면 -->
+            <div class="glass-card quiz-panel" id="quiz-panel" hidden>
+              <div class="quiz-panel-head">
+                <p class="quiz-progress-label">
+                  <span id="quiz-step">1</span> / <span id="quiz-total">3</span>
+                </p>
+                <button type="button" class="quiz-close" id="btn-quiz-close" aria-label="퀴즈 닫기">닫기</button>
+              </div>
+              <p class="quiz-question" id="quiz-question">질문</p>
+              <div class="quiz-options" id="quiz-options"></div>
+              <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-ghost" id="btn-quiz-next" hidden>다음 문제</button>
+                <button type="button" class="btn btn-primary" id="btn-quiz-retry" hidden>다시 풀기</button>
+              </div>
+              <div class="quiz-result" id="quiz-result" hidden>
+                <p class="empty-illus" aria-hidden="true">✦</p>
+                <p class="empty-title" id="quiz-score-title">Quiz Completed!</p>
+                <p class="empty-desc" id="quiz-score-desc">0 / 0</p>
+                <div class="quiz-result-stats" aria-label="퀴즈 결과 요약">
+                  <div class="quiz-stat">
+                    <strong id="quiz-stat-correct">0</strong>
+                    <span>정답</span>
+                  </div>
+                  <div class="quiz-stat">
+                    <strong id="quiz-stat-wrong">0</strong>
+                    <span>오답</span>
+                  </div>
+                  <div class="quiz-stat">
+                    <strong id="quiz-stat-total">0</strong>
+                    <span>전체</span>
+                  </div>
+                </div>
+                <div class="quiz-result-rate">
+                  <div class="quiz-result-rate-head">
+                    <span>정답률</span>
+                    <strong id="quiz-stat-rate">0%</strong>
+                  </div>
+                  <div class="progress-bar quiz-result-bar" aria-hidden="true">
+                    <span class="progress-fill" id="quiz-stat-fill" style="width: 0%"></span>
+                  </div>
+                </div>
+                <p class="quiz-result-msg" id="quiz-score-msg"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <header class="section-head">
+              <h2>오늘의 단어장</h2>
+              <p>어려운 표현을 AI가 모아 복습해요.</p>
+            </header>
+            <div class="vocab-stack">
+              <article class="glass-card glass-hover vocab-card">
+                <span class="mini-badge mini-badge--nude">Word</span>
+                <h3>beige knit</h3>
+                <p>베이지 니트 — 부드러운 니트웨어</p>
+              </article>
+              <article class="glass-card glass-hover vocab-card">
+                <span class="mini-badge mini-badge--silver">Word</span>
+                <h3>wide-leg jeans</h3>
+                <p>와이드 진 — 넓은 데님 라인</p>
+              </article>
+              <article class="glass-card glass-hover vocab-card">
+                <span class="mini-badge mini-badge--pink">Phrase</span>
+                <h3>effortless chic</h3>
+                <p>자연스럽고 세련된 스타일</p>
+              </article>
+            </div>
+          </div>
+
+          <p class="app-footnote">Fashion styling meets English · Solo Startup Canvas</p>
+        </section>
+      </main>
+
+      <nav class="glass-nav" aria-label="하단 탭">
+        <button type="button" class="tab-item is-active" data-tab="home">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"/>
+          </svg>
+          <span>홈</span>
+        </button>
+        <button type="button" class="tab-item" data-tab="explore">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="M16 16l4 4"/>
+          </svg>
+          <span>탐색</span>
+        </button>
+        <button type="button" class="tab-item" data-tab="saved">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>
+          </svg>
+          <span>찜</span>
+        </button>
+        <button type="button" class="tab-item" data-tab="my">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="9" r="3.5"/>
+            <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/>
+          </svg>
+          <span>마이</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="glass-card modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" data-close-modal aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+      <div class="modal-visual" id="modal-visual"></div>
+      <h2 id="modal-title">제목</h2>
+      <p class="modal-desc" id="modal-desc">설명</p>
+      <div class="modal-tags" id="modal-tags"></div>
+      <button type="button" class="btn btn-primary" id="modal-save">찜하기</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
